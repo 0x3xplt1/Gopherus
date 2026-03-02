@@ -1,5 +1,5 @@
 #!/bin/bash
-python2 -m pip install argparse
-python2 -m pip install requests
+sed "1s|.*|#!$(which python3)|" gopherus.py > tmp && mv tmp gopherus.py
+python3 -m pip install argparse requests
 chmod +x gopherus.py
 ln -sf $(pwd)/gopherus.py /usr/local/bin/gopherus
